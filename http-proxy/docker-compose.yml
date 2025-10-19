@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  proxy:
+    image: ubuntu/squid
+    container_name: squid-proxy
+    ports:
+      - "3128:3128"
+    volumes:
+      - ./squid.conf:/etc/squid/squid.conf
+      - squid-cache:/var/spool/squid
+
+volumes:
+  squid-cache:
